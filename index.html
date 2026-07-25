@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กลุ่มบริหารงานบุคคล | ฝ่ายบุคลากร โรงเรียนสตรีวิทยา</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          maroon: {
+            50:  '#fbecee',
+            100: '#f3d1d6',
+            200: '#e2a3ac',
+            300: '#c96e7c',
+            400: '#a8434f',
+            500: '#7a1f2b',
+            600: '#651a24',
+            700: '#4f141c',
+            800: '#3a0f15',
+            900: '#26090e',
+          },
+          gold: {
+            300: '#e5ca8f',
+            400: '#d4af6a',
+            500: '#c39a4e',
+            600: '#a67f3a',
+          }
+        },
+        fontFamily: {
+          display: ['"Chakra Petch"', 'sans-serif'],
+          body: ['"Sarabun"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  body { font-family: 'Sarabun', sans-serif; }
+  .font-display { font-family: 'Chakra Petch', sans-serif; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  .accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .sash-divider {
+    height: 6px;
+    background: linear-gradient(to right, #7a1f2b 0%, #7a1f2b 100%);
+    position: relative;
+  }
+  .sash-divider::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    height: 2px;
+    background: #c39a4e;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #c39a4e;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+
+<body class="bg-white text-maroon-900 antialiased">
+
+<!-- TOP UTILITY BAR -->
+<div class="hidden md:block bg-maroon-800 text-maroon-100 text-xs">
+  <div class="max-w-7xl mx-auto px-4 py-1.5 flex justify-between items-center">
+    <span>โรงเรียนสตรีวิทยา &nbsp;|&nbsp; สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 1</span>
+    <span>โทร. 02-281-6505, 02-282-1626 &nbsp;|&nbsp; https://satriwit.ac.th/</span>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="sticky top-0 z-50 bg-white shadow-md">
+  <nav class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-20">
+
+      <a href="#home" class="flex items-center gap-3">
+        <img src="logo.png" alt="ตราสัญลักษณ์โรงเรียน" class="h-14 w-14 rounded-full ring-2 ring-maroon-500 object-cover bg-white" onerror="this.src='https://via.placeholder.com/56?text=SW'">
+        <div class="leading-tight">
+          <p class="font-display font-semibold text-maroon-500 text-lg">กลุ่มบริหารงานบุคคล</p>
+          <p class="text-xs text-maroon-400">โรงเรียนสตรีวิทยา</p>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden lg:flex items-center gap-1 font-medium text-maroon-700">
+        <li><a href="#home" class="block px-4 py-2 rounded-md hover:bg-maroon-50 hover:text-maroon-500 transition">หน้าแรก</a></li>
+        <li><a href="#structure" class="block px-4 py-2 rounded-md hover:bg-maroon-50 hover:text-maroon-500 transition">ข้อมูลพื้นฐาน</a></li>
+        <li><a href="#information" class="block px-4 py-2 rounded-md hover:bg-maroon-50 hover:text-maroon-500 transition">สารสนเทศ</a></li>
+        <li><a href="#committee" class="block px-4 py-2 rounded-md hover:bg-maroon-50 hover:text-maroon-500 transition">คณะกรรมการ</a></li>
+
+        <!-- Dropdown Menu -->
+        <li class="relative">
+          <button id="dbDropdownBtn" class="flex items-center gap-1 px-4 py-2 rounded-md hover:bg-maroon-50 hover:text-maroon-500 transition">
+            ฐานข้อมูล
+            <svg id="dbDropdownIcon" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="dbDropdownPanel" class="absolute right-0 mt-1 w-56 bg-white border border-maroon-100 rounded-lg shadow-lg opacity-0 invisible translate-y-1 transition-all duration-200 z-50">
+            <a href="#summary" class="block px-4 py-3 text-sm text-maroon-700 hover:bg-maroon-50 rounded-t-lg border-b border-maroon-50">สรุปสถิติบุคลากร</a>
+            <a href="#database" class="block px-4 py-3 text-sm text-maroon-700 hover:bg-maroon-50 border-b border-maroon-50">รายชื่อบุคลากร</a>
+            <a href="#forms" class="block px-4 py-3 text-sm text-maroon-700 hover:bg-maroon-50 rounded-b-lg">แบบฟอร์มดาวน์โหลด</a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-md text-maroon-500 hover:bg-maroon-50" aria-label="เปิดเมนู">
+        <svg id="iconOpen" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="iconClose" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobileMenu" class="hidden lg:hidden pb-4">
+      <ul class="flex flex-col gap-1 font-medium text-maroon-700">
+        <li><a href="#home" class="block px-4 py-3 rounded-md hover:bg-maroon-50">หน้าแรก</a></li>
+        <li><a href="#structure" class="block px-4 py-3 rounded-md hover:bg-maroon-50">ข้อมูลพื้นฐาน</a></li>
+        <li><a href="#information" class="block px-4 py-3 rounded-md hover:bg-maroon-50">สารสนเทศ</a></li>
+        <li><a href="#committee" class="block px-4 py-3 rounded-md hover:bg-maroon-50">คณะกรรมการ</a></li>
+        <li>
+          <button id="mobileDbBtn" class="w-full flex items-center justify-between px-4 py-3 rounded-md hover:bg-maroon-50">
+            <span>ฐานข้อมูล</span>
+            <svg id="mobileDbIcon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileDbPanel" class="hidden pl-8 flex flex-col gap-1 pb-2">
+            <a href="#summary" class="block px-4 py-2 text-sm rounded-md hover:bg-maroon-50">สรุปสถิติบุคลากร</a>
+            <a href="#database" class="block px-4 py-2 text-sm rounded-md hover:bg-maroon-50">รายชื่อบุคลากร</a>
+            <a href="#forms" class="block px-4 py-2 text-sm rounded-md hover:bg-maroon-50">แบบฟอร์มดาวน์โหลด</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="sash-divider"></div>
+</header>
+
+<!-- HOME SECTION / HERO BANNER -->
+<section id="home">
+  <div class="relative bg-maroon-900 text-white overflow-hidden shadow-lg">
+    <div class="absolute inset-0 z-0">
+      <img src="banner.jpg" alt="ภาพบรรยากาศโรงเรียนสตรีวิทยา" class="w-full h-full object-cover opacity-25" onerror="this.src='https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1920&q=80'">
+      <div class="absolute inset-0 bg-gradient-to-t from-maroon-900 via-maroon-900/60 to-transparent"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <p class="font-display text-gold-400 tracking-widest text-sm md:text-base mb-2 uppercase">HUMAN RESOURCE DIVISION</p>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-3 drop-shadow-md font-display">
+        กลุ่มบริหารงานบุคคล โรงเรียนสตรีวิทยา
+      </h1>
+      <p class="text-base md:text-lg font-light text-maroon-100 max-w-2xl mx-auto leading-relaxed">
+        มุ่งส่งเสริม พัฒนา และสร้างขวัญกำลังใจแก่ข้าราชการครูและบุคลากรทางการศึกษา เพื่อการบริหารจัดการสถานศึกษาที่มีประสิทธิภาพ
+      </p>
+      <a href="#structure" class="inline-block mt-8 px-6 py-3 bg-gold-500 text-maroon-900 font-semibold rounded-md hover:bg-gold-400 transition shadow-lg">
+        ดูข้อมูลเพิ่มเติม
+      </a>
+    </div>
+  </div>
+
+  <!-- Vision / Mission / Goals Accordion -->
+  <div class="max-w-4xl mx-auto px-4 py-16">
+    <div class="text-center mb-10">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-maroon-500">วิสัยทัศน์ พันธกิจ เป้าประสงค์</h2>
+    </div>
+
+    <div class="space-y-3" id="accordion">
+      <!-- Item 1: Vision -->
+      <div class="border border-maroon-100 rounded-lg overflow-hidden">
+        <button class="accordion-trigger w-full flex items-center justify-between text-left px-5 py-4 bg-maroon-50 hover:bg-maroon-100 transition font-medium text-maroon-700">
+          <span>วิสัยทัศน์ (Vision)</span>
+          <svg class="accordion-arrow w-5 h-5 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel bg-white">
+          <div class="px-5 py-4 text-maroon-900 text-sm md:text-base leading-relaxed">
+            มุ่งพัฒนาครูและบุคลากรให้มีวินัย คุณธรรม จริยธรรม คุณภาพ สู่มาตรฐานสากล และใช้ชีวิตพอเพียง
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2: Mission -->
+      <div class="border border-maroon-100 rounded-lg overflow-hidden">
+        <button class="accordion-trigger w-full flex items-center justify-between text-left px-5 py-4 bg-maroon-50 hover:bg-maroon-100 transition font-medium text-maroon-700">
+          <span>พันธกิจ (Mission)</span>
+          <svg class="accordion-arrow w-5 h-5 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel bg-white">
+          <div class="px-5 py-4 text-maroon-900 text-sm md:text-base leading-relaxed">
+            <ul class="list-disc list-inside space-y-1.5">
+              <li>พัฒนาครูและบุคลากรให้มีวินัย คุณธรรม จริยธรรม คุณภาพสู่มาตรฐานสากล</li>
+              <li>ส่งเสริมครูและบุคลากรให้มีทักษะในการดำรงชีวิตแบบพอเพียง โดยใช้กระบวนการจัดกิจกรรมและระบบดูแลช่วยเหลือนักเรียน</li>
+              <li>ให้บริการด้านงานบุคคล ด้วยความถูกต้อง แม่นยำ รวดเร็ว</li>
+              <li>ส่งเสริม พัฒนาและปลูกฝังครูและบุคลากรให้เป็นผู้มีจรรยาบรรณในการปฏิบัติงาน ตามวิชาชีพ</li>
+              <li>อำนวยความสะดวกด้านสวัสดิการเป็นที่พึงพอใจของบุคลากร ภายใต้ขอบเขตของหลักเกณฑ์ระเบียบกฎหมาย</li>
+              <li>พัฒนาระบบบริหารงานบุคคล โดยใช้หลักธรรมาภิบาล</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3: Goals -->
+      <div class="border border-maroon-100 rounded-lg overflow-hidden">
+        <button class="accordion-trigger w-full flex items-center justify-between text-left px-5 py-4 bg-maroon-50 hover:bg-maroon-100 transition font-medium text-maroon-700">
+          <span>เป้าประสงค์ (Goals)</span>
+          <svg class="accordion-arrow w-5 h-5 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="accordion-panel bg-white">
+          <div class="px-5 py-4 text-maroon-900 text-sm md:text-base leading-relaxed space-y-3">
+            <p class="font-semibold text-maroon-600">เป้าประสงค์เชิงคุณภาพ</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>ครูทุกคนได้รับการพัฒนาเป็นครูยุคใหม่</li>
+              <li>ครูพัฒนาตนเอง (Self Development) ตามมาตรฐานวิชาชีพครูและบุคลากรทางการศึกษา</li>
+              <li>ครูสามารถใช้ภาษาต่างประเทศในการจัดการเรียนการสอน</li>
+              <li>ครูและบุคลากร พัฒนาด้านการใช้ IT สื่อนวัตกรรมให้มีความรู้ต่อยอดเพิ่มมากขึ้น</li>
+              <li>สนับสนุน ส่งเสริมครูและบุคลากร ให้มีวิทยฐานะเพิ่มขึ้น</li>
+              <li>สนับสนุน ส่งเสริมครูและบุคลากร ให้เข้าร่วมรับรางวัลดีเด่นด้านต่างๆ จากหน่วยงานภายนอก</li>
+              <li>ส่งเสริมครูและบุคลากรทางการศึกษา ให้เสนอขอเครื่องราชอิสริยาภรณ์ให้มากขึ้น</li>
+              <li>การเสริมสร้างประสิทธิภาพในการปฏิบัติราชการ การมีวินัยและการรักษาวินัย</li>
+            </ul>
+            <p class="font-semibold text-maroon-600 pt-2">เป้าประสงค์เชิงปริมาณ</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>ร้อยละ 100 ครูได้รับการพัฒนาอย่างน้อย 40 ชั่วโมง / ปีการศึกษา</li>
+              <li>ร้อยละ 100 ครูมีผลงานวิจัย อย่างน้อย 1 เรื่อง / ปีการศึกษา</li>
+              <li>ร้อยละ 100 ครูรับการสนับสนุนงบประมาณในการพัฒนาตนเอง ID Plan 1 เล่ม / ปีการศึกษา</li>
+              <li>ร้อยละ 100 ครูพัฒนาแผนการจัดการเรียนรู้ สื่อนวัตกรรม IT เทคโนโลยีใหม่ๆ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURE SECTION -->
+<section id="structure" class="bg-maroon-50/40 py-16 border-t border-maroon-100">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-maroon-500">ข้อมูลพื้นฐาน</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <!-- Image Slider -->
+      <div>
+        <div class="relative rounded-xl overflow-hidden shadow-lg border border-maroon-100 bg-gray-100" id="imgSlider">
+          <img id="sliderImg" src="https://via.placeholder.com/700x450?text=Slide+1" alt="ภาพกิจกรรมกลุ่มบริหารงานบุคคล" class="w-full h-72 md:h-96 object-cover transition-opacity duration-300">
+          
+          <button id="sliderPrev" aria-label="ภาพก่อนหน้า" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-maroon-600 rounded-full p-2 shadow transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="sliderNext" aria-label="ภาพต่อไป" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-maroon-600 rounded-full p-2 shadow transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2" id="sliderDots"></div>
+        </div>
+      </div>
+
+      <!-- Scope of Work -->
+      <div>
+        <h3 class="font-display font-semibold text-xl text-maroon-600 mb-4">ขอบข่ายงานกลุ่มบริหารงานบุคคล</h3>
+        <div class="h-72 md:h-96 overflow-y-auto pr-2 space-y-3">
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">01</span>
+            <p class="font-medium text-maroon-800 self-center">วางแผนอัตรากำลังคน</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">02</span>
+            <p class="font-medium text-maroon-800 self-center">กำหนดตำแหน่ง จัดทำภาระงานของข้าราชการครูและบุคลากรทางการศึกษา</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">03</span>
+            <p class="font-medium text-maroon-800 self-center">งานขอมีวิทยฐานะและเลื่อนวิทยฐานะของข้าราชการครูและบุคลากรทางการศึกษา</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">04</span>
+            <p class="font-medium text-maroon-800 self-center">งานสรรหาและบรรจุแต่งตั้งข้าราชการครูและบุคลากรทางการศึกษา</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">05</span>
+            <p class="font-medium text-maroon-800 self-center">งานลูกจ้างประจำ และลูกจ้างชั่วคราว</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">06</span>
+            <p class="font-medium text-maroon-800 self-center">งานทะเบียนประวัติข้าราชการครูและบุคลากรทางการศึกษา</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">07</span>
+            <p class="font-medium text-maroon-800 self-center">งานจัดทำบัตรประจำตัวเจ้าหน้าที่ของรัฐ ออกหนังสือรับรอง ควบคุมสถิติวันลา</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">08</span>
+            <p class="font-medium text-maroon-800 self-center">งานขออนุญาตไปต่างประเทศ และการลาศึกษาต่อ</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">09</span>
+            <p class="font-medium text-maroon-800 self-center">การพิจารณาความดี ความชอบ การขอเครื่องราชอิสริยาภรณ์ของข้าราชการครู และลูกจ้างประจำ</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">10</span>
+            <p class="font-medium text-maroon-800 self-center">การดำเนินการทางวินัยต่อข้าราชการครู ลูกจ้างประจำและลูกจ้างชั่วคราว</p>
+          </div>
+          <div class="flex gap-4 bg-white rounded-lg border border-maroon-100 p-4 shadow-sm">
+            <span class="font-display font-bold text-maroon-300 text-xl">11</span>
+            <div>
+              <p class="font-medium text-maroon-800 mb-2">งานส่งเสริมและพัฒนาบุคลากร</p>
+              <div class="text-sm text-maroon-600 space-y-1.5 leading-relaxed">
+                <p><span class="font-semibold">11.1 งานพัฒนาบุคลากร:</span> ประชุม อบรม สัมมนา ศึกษาดูงาน นิเทศ ติดตามประเมินผล</p>
+                <p><span class="font-semibold">11.2 งานมาตรฐานวิชาชีพ:</span> กำหนดมาตรฐานวิชาชีพ และจรรยาบรรณครู พร้อมส่งเสริมและสนับสนุนให้ปฏิบัติงานสอดคล้องกับมาตรฐาน</p>
+                <p><span class="font-semibold">11.3 งานส่งเสริมผลงานวิชาการ:</span> สนับสนุนให้ครูมีความรู้ในการทำผลงาน พร้อมรวบรวม เผยแพร่ และบริการเอกสารทางวิชาการ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMATION SECTION -->
+<section id="information" class="py-16">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <p class="font-display text-maroon-400 text-sm tracking-widest uppercase">INFORMATION</p>
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-maroon-500 mt-1">สารสนเทศ / ประกาศกลุ่มบริหารงานบุคคล</h2>
+    </div>
+
+    <div class="rounded-xl border border-maroon-100 shadow-lg overflow-hidden bg-maroon-50">
+      <div class="flex items-center justify-between px-5 py-3 bg-maroon-500 text-white">
+        <span class="text-sm font-medium">สารสนเทศกลุ่มบริหารงานบุคคล ปีการศึกษา 2568.pdf</span>
+        <a href="https://drive.google.com/file/d/1bMQZrHJFGtSY9wSlxI7F_09nN_7XiuPJ/view" target="_blank" class="text-xs bg-white/15 hover:bg-white/25 rounded px-3 py-1.5 transition">เปิดในหน้าต่างใหม่ ↗</a>
+      </div>
+      <iframe
+        src="https://drive.google.com/file/d/1bMQZrHJFGtSY9wSlxI7F_09nN_7XiuPJ/preview"
+        title="เอกสารสารสนเทศกลุ่มบริหารงานบุคคล"
+        class="w-full h-[500px] bg-white"
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     COMMITTEE SECTION — คณะกรรมการ (Org chart)
+     FIX: this content used to be a bare, unwrapped block with no
+     section element carrying the committee id, so the "คณะกรรมการ"
+     nav link (desktop and mobile) had nothing to scroll to. The
+     section wrapper below fixes that, and its matching close near
+     the bottom of this block replaces what used to be an orphaned
+     closing section tag.
+================================================================= -->
+<section id="committee" class="bg-maroon-900 py-16">
+  <div class="max-w-7xl mx-auto px-4">
+    <!-- Org Chart Container -->
+      <div class="bg-maroon-800 rounded-xl p-4 md:p-8 shadow-xl border border-maroon-700">
+        <h3 class="text-2xl font-display font-bold text-white text-center mb-10">คณะกรรมการดำเนินงานกลุ่มบริหารงานบุคคล</h3>
+
+        <!-- ระดับที่ 1: รองผู้อำนวยการ -->
+        <div class="flex justify-center mb-12">
+          <div class="text-center">
+            <!-- เปลี่ยน src เป็นไฟล์รูปภาพหน้าตรงของรองผู้อำนวยการ -->
+            <img src="1.jpg" alt="นางสาวดวงกมล กลิ่นดี" class="w-32 h-32 rounded-full mx-auto ring-4 ring-gold-400 object-cover shadow-lg">
+            <p class="text-white font-medium mt-4 text-lg">นางสาวดวงกมล กลิ่นดี</p>
+            <p class="text-yellow-400 text-lg font-semibold mt-1">รองผู้อำนวยการกลุ่มบริหารงานบุคคล</p>
+          </div>
+        </div>
+
+        <!-- ระดับที่ 2: คณะกรรมการและหัวหน้างาน (จัดเรียงแบบ Grid) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+          
+          <!-- ลำดับที่ 1 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="2.jpg" alt="นางสาวพรทิพย์ ชาติกรณ์" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวพรทิพย์ ชาติกรณ์</p>
+            <p class="font-semibold text-yellow-400 text-sm mt-1 mb-2">หัวหน้าฝ่ายบริหารงานบุคคล คนที่ 1</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center">
+              <p>• หัวหน้างานการลา</p>
+              <p>• หัวหน้างานพัฒนาข้าราชการครูและบุคลากรทางการศึกษา</p>
+              <p>• หัวหน้างานการย้าย โอน และออกจากราชการ</p>
+              <p>• หัวหน้างานระเบียบวินัยและจรรยาบรรณ</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 2 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="3.jpg" alt="นายปิยะ ทองมา" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายปิยะ ทองมา</p>
+            <p class="font-semibold text-yellow-400 text-sm mt-1 mb-2">หัวหน้าฝ่ายบริหารงานบุคคล คนที่ 2</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center">
+              <p>• หัวหน้างานสำนักงานกลุ่มบริหารงานบุคคล</p>
+              <p>• หัวหน้างานเวรประจำวันและรักษาความปลอดภัย</p>
+              <p>• หัวหน้างานสารวัตรนักเรียน</p>
+              <p>• หัวหน้างานสถานศึกษาปลอดภัย</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 3 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="4.jpg" alt="นางสาววิภาจรีย์ โฆษิตกิตติวงศ์" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาววิภาจรีย์ โฆษิตกิตติวงศ์</p>
+            <p class="font-semibold text-yellow-400 text-sm mt-1 mb-2">หัวหน้าฝ่ายบริหารงานบุคคล คนที่ 3</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center">
+              <p>• หัวหน้างานระดับชั้นและระเบียบวินัยนักเรียน</p>
+              <p>• หัวหน้าระดับชั้นมัธยมศึกษาปีที่ 6</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 4 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="5.jpg" alt="นางสาวสัจจา วงศ์เบี้ยสัจจ์" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวสัจจา วงศ์เบี้ยสัจจ์</p>
+            <p class="font-semibold text-yellow-400 text-sm mt-1 mb-2">หัวหน้าฝ่ายบริหารงานบุคคล คนที่ 4</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center">
+              <p>• หัวหน้างานเครือข่ายผู้ปกครอง</p>
+              <p>• หัวหน้าระดับชั้นมัธยมศึกษาปีที่ 1</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 5 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="6.jpg" alt="นางสาวอนุรักษ์ ทิพย์มณี" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวอนุรักษ์ ทิพย์มณี</p>
+            <p class="font-semibold text-gold-300 text-xs mt-1 mb-1">หัวหน้าฝ่ายบริหารงานบุคคล คนที่ 5</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center">
+              <p>• หัวหน้างานส่งเสริมคุณธรรม จริยธรรมและประชาธิปไตยในโรงเรียน</p>
+              <p>• หัวหน้างานพัฒนาครูผู้ช่วย</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 6 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="7.jpg" alt="นายณัฐวุฒิ โชติวิญญู" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายณัฐวุฒิ โชติวิญญู</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center mt-1">
+              <p>หัวหน้างานแผนงาน</p>
+              <p>หัวหน้างานควบคุมภายในกลุ่มบริหารงานบุคคล</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 7 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="8.jpg" alt="นายทศพล จุฑารัตน์สกุล" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายทศพล จุฑารัตน์สกุล</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center mt-1">
+              <p>หัวหน้างานวางแผนและจัดสรรอัตรากำลัง</p>
+              <p>หัวหน้างานสรรหา บรรจุ และแต่งตั้ง</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 8 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="9.jpg" alt="นายยศวริษฐ์ เพิ่มวณิชย์" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายยศวริษฐ์ เพิ่มวณิชย์</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานจัดระบบและจัดทำทะเบียนประวัติ</p>
+          </div>
+
+          <!-- ลำดับที่ 9 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="10.jpg" alt="นางลลิตา เดชมาก" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางลลิตา เดชมาก</p>
+            <div class="text-maroon-200 text-xs leading-relaxed text-center mt-1">
+              <p>หัวหน้างานส่งเสริมยกย่องเชิดชูเกียรติ</p>
+              <p>และเครื่องราชอิสริยาภรณ์</p>
+            </div>
+          </div>
+
+          <!-- ลำดับที่ 10 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="11.jpg" alt="นางสาววันวิสา วงศ์อุปราช" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาววันวิสา วงศ์อุปราช</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานส่งเสริมการขอรับใบอนุญาต</p>
+          </div>
+
+          <!-- ลำดับที่ 11 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="12.jpg" alt="นายวัยวุฒิ วงศ์ดาวิต" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายวัยวุฒิ วงศ์ดาวิต</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานสารสนเทศกลุ่มบริหารงานบุคคล</p>
+          </div>
+
+          <!-- ลำดับที่ 12 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="13.jpg" alt="นางสาวธัญทิพย์ ติลังการณ์" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวธัญทิพย์ ติลังการณ์</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานระบบการดูแลช่วยเหลือนักเรียน</p>
+          </div>
+
+          <!-- ลำดับที่ 13 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="14.jpg" alt="นางสาวรุจรวี กาญจนนาค" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวรุจรวี กาญจนนาค</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานป้องกันและแก้ไขปัญหายาเสพติด</p>
+          </div>
+
+          <!-- ลำดับที่ 14 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="15.jpg" alt="นายชัยวัฒน์ อังคตรีรัตน์" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายชัยวัฒน์ อังคตรีรัตน์</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานสภานักเรียน</p>
+          </div>
+
+          <!-- ลำดับที่ 15 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="16.jpg" alt="นางสาวจิราภรณ์ เฉกเพลงพิณ" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวจิราภรณ์ เฉกเพลงพิณ</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานประกันคุณภาพกลุ่มบริหารงานบุคคล</p>
+          </div>
+
+          <!-- ลำดับที่ 16 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="17.jpg" alt="นางสาวรพิดา จารุจารีต" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวรพีดา จารุจารีต</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานจัดทำบัตรประจำตัวข้าราชการ</p>
+          </div>
+
+          <!-- ลำดับที่ 17 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="18.jpg" alt="นางสาวสุธิดา เอี่ยมนาคะ" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวสุธิดา เอี่ยมนาคะ</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานพัสดุกลุ่มบริหารงานบุคคล</p>
+          </div>
+
+          <!-- ลำดับที่ 18 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="19.jpg" alt="นางสาวศิริกร คะเชนเชื้อ" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวศิริกร คะเชนเชื้อ</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้าระดับชั้นมัธยมศึกษาปีที่ 2</p>
+          </div>
+
+          <!-- ลำดับที่ 19 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="20.jpg" alt="นางสาวพัชรินทร์พรรณ จันทร์ห้วย" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวพัชรินทร์พรรณ จันทร์ห้วย</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้าระดับชั้นมัธยมศึกษาปีที่ 3</p>
+          </div>
+
+          <!-- ลำดับที่ 20 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="21.jpg" alt="นางสาวสุทิชญา ประทุม" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวสุทิชญา ประทุม</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้าระดับชั้นมัธยมศึกษาปีที่ 4</p>
+          </div>
+
+          <!-- ลำดับที่ 21 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="22.jpg" alt="นางสาววาสนา ภูมี" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาววาสนา ภูมี</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้าระดับชั้นมัธยมศึกษาปีที่ 5</p>
+          </div>
+
+          <!-- ลำดับที่ 22 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="23.jpg" alt="นายวชิระ สามกองงาม" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นายวชิระ สามกองงาม</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">หัวหน้างานคณะกรรมการนักเรียน</p>
+          </div>
+
+          <!-- ลำดับที่ 23 -->
+          <div class="text-center flex flex-col items-center">
+            <img src="24.jpg" alt="นางสาวดัชนี กระบี่น้อย" class="w-24 h-24 rounded-full mx-auto ring-2 ring-maroon-400 object-cover mb-3">
+            <p class="text-white text-sm font-medium">นางสาวดัชนี กระบี่น้อย</p>
+            <p class="text-maroon-200 text-xs text-center mt-1">เลขานุการกลุ่มบริหารงานบุคคล</p>
+          </div>
+
+        </div> <!-- ปิด Grid -->
+      </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     DATABASE SUB-PAGES (anchors targeted by the ฐานข้อมูล dropdown)
+     These are simple in-page sections; split into real separate
+     pages if you convert this into a multi-page site.
+================================================================= -->
+
+<!-- รายชื่อบุคลากร -->
+<!-- ================================================================
+     ส่วนฐานข้อมูลบุคลากร (Personnel Database)
+================================================================= -->
+<!-- ================================================================
+     ส่วนสรุปข้อมูลบุคลากร (Personnel Summary: Table & Chart)
+================================================================= -->
+<!-- FIX: removed a duplicate Chart.js CDN <script> tag here — it's
+     already loaded once in <head>. Loading it twice risked double
+     initialization and wasted a network request. -->
+
+<section id="summary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- ฝั่งซ้าย: ตารางสรุปจำนวน -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-maroon-100 flex flex-col">
+      <div class="bg-maroon-800 px-6 py-4">
+        <h3 class="text-xl font-bold text-white text-center">สรุปจำนวนบุคลากรจำแนกตามกลุ่มงาน</h3>
+      </div>
+      <div class="p-4 flex-grow overflow-x-auto">
+        <table class="min-w-full text-sm text-left border-collapse">
+          <thead class="bg-maroon-50 text-maroon-800">
+            <tr>
+              <th class="px-4 py-3 font-semibold border-b border-maroon-100">กลุ่มสาระการเรียนรู้ / งาน</th>
+              <th class="px-4 py-3 font-semibold border-b border-maroon-100 text-center w-32">จำนวน (คน)</th>
+            </tr>
+          </thead>
+          <!-- FIX: rows below used to be hardcoded ("5", "22", "150"...).
+               They're now filled in by JS from personnel.json on page
+               load, so updating personnel.json each year automatically
+               keeps this table, the total, and the chart in sync —
+               no more risk of the three drifting out of agreement. -->
+          <tbody id="summaryTableBody" class="divide-y divide-gray-100 text-gray-700">
+            <tr><td colspan="2" class="px-4 py-6 text-center text-gray-400 text-sm">กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="bg-maroon-50 font-bold text-maroon-800">
+              <td class="px-4 py-3 text-right">รวมทั้งสิ้น</td>
+              <td id="summaryTotal" class="px-4 py-3 text-center text-lg">–</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- ฝั่งขวา: กราฟ (Chart) -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-maroon-100 flex flex-col items-center justify-center p-6">
+      <h3 class="text-xl font-bold text-maroon-800 mb-4 text-center">สัดส่วนบุคลากร</h3>
+      <div class="w-full h-80 relative">
+        <canvas id="personnelChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FIX: removed a duplicate Chart.js initialization block that was
+     here — it targeted the same #personnelChart canvas as the chart
+     built in the consolidated script near the end of the file
+     (search "Chart.js Doughnut Chart" below), which caused a
+     "Canvas is already in use" console error and an unreliable
+     render. The remaining chart call (with null-checks) covers this
+     same canvas, using this same maroon color palette. -->
+
+<!-- DATABASE SECTION -->
+<section id="database" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-maroon-100">
+  <div class="text-center mb-10">
+    <h2 class="text-3xl font-display font-bold text-maroon-800">ฐานข้อมูลบุคลากร</h2>
+    <p class="text-maroon-600 mt-2">ค้นหารายชื่อและข้อมูลตำแหน่งบุคลากร โรงเรียนสตรีวิทยา</p>
+  </div>
+
+<!-- ================================================================
+      ส่วนค้นหาและกรองข้อมูล (Search & Filter Bar)
+================================================================= -->
+<div class="mb-6 bg-white p-4 rounded-xl shadow-sm border border-maroon-100 flex flex-col sm:flex-row gap-4 items-center justify-between">
+  
+  <!-- ช่องค้นหาด้วยข้อความ -->
+  <div class="relative w-full sm:w-1/2 lg:w-1/3">
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+    </div>
+    <input type="text" id="searchInput" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-maroon-500 focus:border-maroon-500 block w-full pl-10 p-2.5 outline-none transition" placeholder="ค้นหาชื่อ, ตำแหน่ง หรือวิทยฐานะ...">
+  </div>
+
+  <!-- ตัวกรองเลือกกลุ่มสาระฯ / ฝ่ายงาน -->
+  <div class="w-full sm:w-1/2 lg:w-1/3">
+    <select id="filterSelect" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-maroon-500 focus:border-maroon-500 block w-full p-2.5 outline-none transition cursor-pointer">
+      <option value="all">แสดงทุกกลุ่มสาระการเรียนรู้ / งาน</option>
+      <option value="ฝ่ายบริหาร">ฝ่ายบริหาร</option>
+      <option value="การงานอาชีพ">การงานอาชีพ</option>
+      <option value="คณิตศาสตร์">คณิตศาสตร์</option>
+      <option value="ฝ่ายส่งเสริมการสอน">ฝ่ายส่งเสริมการสอน</option>
+      <option value="ภาษาต่างประเทศ">ภาษาต่างประเทศ</option>
+      <option value="ภาษาไทย">ภาษาไทย</option>
+      <option value="วิทยาศาสตร์">วิทยาศาสตร์และเทคโนโลยี</option>
+      <option value="ศิลปะ">ศิลปะ</option>
+      <option value="สังคมศึกษา">สังคมศึกษา ศาสนา และวัฒนธรรม</option>
+      <option value="สุขศึกษาและพลศึกษา">สุขศึกษาและพลศึกษา</option>
+    </select>
+  </div>
+
+</div>
+
+<!-- ================================================================
+      ส่วนตารางแสดงข้อมูลบุคลากร (Personnel Table)
+================================================================= -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden border border-maroon-100">
+  <div class="overflow-x-auto h-[650px] overflow-y-auto relative">
+    <table class="min-w-full text-left border-collapse text-sm">
+      <thead class="sticky top-0 bg-maroon-800 text-white uppercase tracking-wider z-10 shadow-sm font-display">
+        <tr>
+          <th class="px-4 py-4 text-center w-16">ลำดับ</th>
+          <th class="px-6 py-4 w-1/3">ชื่อ - นามสกุล</th>
+          <th class="px-6 py-4 w-1/3">ตำแหน่ง / วิทยฐานะ</th>
+          <th class="px-6 py-4">กลุ่มสาระการเรียนรู้ / งาน</th>
+        </tr>
+      </thead>
+
+      <tbody id="personnelTableBody" class="text-gray-700 divide-y divide-maroon-100">
+        <!-- FIX: all 150 rows used to be typed directly into this
+             tbody by hand. They're now generated by JS from
+             personnel.json (fetched on page load) — see the
+             renderPersonnelData() function near the bottom of the
+             file. To update staff for a new school year, edit
+             personnel.json only; this HTML never needs to change. -->
+        <tr><td colspan="4" class="px-6 py-10 text-center text-gray-400 text-sm">กำลังโหลดข้อมูลบุคลากร...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS DOWNLOAD SECTION -->
+<section id="forms" class="bg-maroon-50/40 py-16 border-t border-maroon-100">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <p class="font-display text-maroon-400 text-sm tracking-widest uppercase">FORMS</p>
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-maroon-500 mt-1">แบบฟอร์มดาวน์โหลด</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <a href="#" class="flex items-center justify-between bg-white border border-maroon-100 rounded-lg p-4 hover:shadow-md hover:border-maroon-300 transition">
+        <span class="text-sm font-medium text-maroon-800">แบบฟอร์มขอลาป่วย / ลากิจ</span>
+        <span class="text-maroon-500 text-sm font-semibold">ดาวน์โหลด ⬇</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTopBtn" class="fixed bottom-6 right-6 z-50 bg-maroon-700 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-maroon-600 hover:-translate-y-1 focus:outline-none ring-2 ring-gold-400" aria-label="กลับขึ้นด้านบน">
+  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<!-- ================================================================
+     <!-- FOOTER -->
+<footer class="bg-maroon-900 text-maroon-100 py-12 border-t-4 border-gold-500">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+    <div>
+      <h4 class="text-white text-lg font-bold mb-4 font-display border-b border-maroon-700 pb-2 inline-block">โรงเรียนสตรีวิทยา</h4>
+      <p class="mb-2 leading-relaxed text-maroon-200">
+        82 ถนนดินสอ แขวงบวรนิเวศ<br>
+        เขตพระนคร กรุงเทพมหานคร 10200
+      </p>
+    </div>
+    <div>
+      <h4 class="text-white text-lg font-bold mb-4 font-display border-b border-maroon-700 pb-2 inline-block">ติดต่อฝ่ายงาน</h4>
+      <p class="leading-relaxed text-maroon-200">กลุ่มบริหารงานบุคคล</p>
+      <p class="leading-relaxed text-maroon-200">โทรศัพท์: 02-281-6505, 02-282-1626</p>
+      <p class="leading-relaxed text-maroon-200">เว็บไซต์: https://satriwit.ac.th</p>
+    </div>
+    <div>
+      <h4 class="text-white text-lg font-bold mb-4 font-display border-b border-maroon-700 pb-2 inline-block">ลิงก์ภายนอก</h4>
+      <ul class="space-y-1.5 text-maroon-200">
+        <li><a href="https://www.moe.go.th" target="_blank" class="hover:text-gold-300 transition">• กระทรวงศึกษาธิการ</a></li>
+        <li><a href="https://www.obec.go.th" target="_blank" class="hover:text-gold-300 transition">• สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (สพฐ.)</a></li>
+        <li><a href="http://www.otepc.go.th" target="_blank" class="hover:text-gold-300 transition">• สำนักงาน ก.ค.ศ.</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-8 border-t border-maroon-800 pt-6 text-center text-xs text-maroon-300">
+    © 2026 กลุ่มบริหารงานบุคคล โรงเรียนสตรีวิทยา. สงวนลิขสิทธิ์ทั้งหมด.
+  </div>
+</footer>
+
+<!-- ================================================================
+     VANILLA JS —รวมคำสั่งการทำงานทั้งหมดของเว็บไซต์
+================================================================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+
+    // 0. FIX: global fallback for local images (committee photos
+    // 1.jpg–24.jpg, slider images) that don't have their own
+    // onerror handler — shows a placeholder instead of a broken
+    // image icon if the real file hasn't been uploaded yet.
+    document.querySelectorAll('img').forEach((img) => {
+      if (!img.hasAttribute('onerror')) {
+        img.addEventListener('error', function handler() {
+          this.removeEventListener('error', handler);
+          this.src = 'https://via.placeholder.com/150?text=No+Photo';
+        });
+      }
+    });
+
+    // 1. Dropdown Navbar (ฐานข้อมูล)
+    const dbBtn = document.getElementById('dbDropdownBtn');
+    const dbPanel = document.getElementById('dbDropdownPanel');
+    const dbIcon = document.getElementById('dbDropdownIcon');
+
+    if (dbBtn && dbPanel) {
+      dbBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = dbPanel.classList.contains('invisible');
+        if (isHidden) {
+          dbPanel.classList.remove('opacity-0', 'invisible', 'translate-y-1');
+          dbPanel.classList.add('opacity-100', 'visible', 'translate-y-0');
+          dbIcon.classList.add('rotate-180');
+        } else {
+          dbPanel.classList.remove('opacity-100', 'visible', 'translate-y-0');
+          dbPanel.classList.add('opacity-0', 'invisible', 'translate-y-1');
+          dbIcon.classList.remove('rotate-180');
+        }
+      });
+
+      document.addEventListener('click', () => {
+        dbPanel.classList.remove('opacity-100', 'visible', 'translate-y-0');
+        dbPanel.classList.add('opacity-0', 'invisible', 'translate-y-1');
+        if (dbIcon) dbIcon.classList.remove('rotate-180');
+      });
+    }
+
+    // 2. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    }
+
+    const mobileDbBtn = document.getElementById('mobileDbBtn');
+    const mobileDbPanel = document.getElementById('mobileDbPanel');
+    const mobileDbIcon = document.getElementById('mobileDbIcon');
+    if (mobileDbBtn && mobileDbPanel) {
+      mobileDbBtn.addEventListener('click', () => {
+        mobileDbPanel.classList.toggle('hidden');
+        mobileDbIcon.classList.toggle('rotate-180');
+      });
+    }
+
+    // FIX: close the mobile menu automatically once a link is tapped,
+    // so it doesn't stay open covering the page after navigating.
+    if (mobileMenu) {
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          if (iconOpen) iconOpen.classList.remove('hidden');
+          if (iconClose) iconClose.classList.add('hidden');
+        });
+      });
+    }
+
+    // 3. Accordion Toggle
+    const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+    accordionTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const panel = trigger.nextElementSibling;
+        const arrow = trigger.querySelector('.accordion-arrow');
+        
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+          arrow.classList.remove('rotate-180');
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+          arrow.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // 4. Image Slider
+    const images = [
+      'slide1.jpg',
+      'slide2.jpg',
+    ];
+    let currentIndex = 0;
+    const sliderImg = document.getElementById('sliderImg');
+    const sliderPrev = document.getElementById('sliderPrev');
+    const sliderNext = document.getElementById('sliderNext');
+    const sliderDots = document.getElementById('sliderDots');
+
+    function updateSlider() {
+      if (!sliderImg) return;
+      sliderImg.src = images[currentIndex];
+      if (sliderDots) {
+        sliderDots.querySelectorAll('button').forEach((dot, idx) => {
+          dot.className = idx === currentIndex ? 'w-3 h-3 rounded-full bg-gold-500' : 'w-3 h-3 rounded-full bg-white/60';
+        });
+      }
+    }
+
+    if (sliderDots) {
+      images.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.ariaLabel = `Slide ${idx + 1}`;
+        btn.addEventListener('click', () => { currentIndex = idx; updateSlider(); });
+        sliderDots.appendChild(btn);
+      });
+    }
+
+    if (sliderPrev) sliderPrev.addEventListener('click', () => { currentIndex = (currentIndex - 1 + images.length) % images.length; updateSlider(); });
+    if (sliderNext) sliderNext.addEventListener('click', () => { currentIndex = (currentIndex + 1) % images.length; updateSlider(); });
+    updateSlider();
+
+    // 5. FIX: the personnel table, summary table, and doughnut chart
+    // used to each hardcode the same numbers in three separate
+    // places (a real risk when updating every school year — see
+    // loadPersonnelData() near the end of this script, which now
+    // fetches personnel.json once and builds all three from it).
+    loadPersonnelData();
+
+    // 6. Live Search & Department Filter
+    const searchInput = document.getElementById('searchInput');
+    const filterSelect = document.getElementById('filterSelect');
+
+    function filterPersonnel() {
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      const selectedCategory = filterSelect ? filterSelect.value.toLowerCase().trim() : 'all';
+
+      // FIX: query rows live (not once at page load) since the table
+      // rows are now created asynchronously after personnel.json loads.
+      const dataRows = document.querySelectorAll('.data-row');
+      const categoryHeaders = document.querySelectorAll('.category-header');
+
+      dataRows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const matchesQuery = text.includes(query);
+        const matchesCategory = (selectedCategory === 'all') || text.includes(selectedCategory);
+
+        if (matchesQuery && matchesCategory) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      // ซ่อน/แสดง Category Header ตามผลการค้นหา
+      categoryHeaders.forEach(header => {
+        let nextRow = header.nextElementSibling;
+        let hasVisibleChild = false;
+        while (nextRow && nextRow.classList.contains('data-row')) {
+          if (nextRow.style.display !== 'none') {
+            hasVisibleChild = true;
+            break;
+          }
+          nextRow = nextRow.nextElementSibling;
+        }
+        header.style.display = hasVisibleChild ? '' : 'none';
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterPersonnel);
+    if (filterSelect) filterSelect.addEventListener('change', filterPersonnel);
+
+    // 7. Back to Top Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.remove('opacity-0', 'invisible');
+          backToTopBtn.classList.add('opacity-100', 'visible');
+        } else {
+          backToTopBtn.classList.remove('opacity-100', 'visible');
+          backToTopBtn.classList.add('opacity-0', 'invisible');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+  });
+
+  // ================================================================
+  // ข้อมูลบุคลากร: โหลดจาก personnel.json แล้วนำไปแสดงผลใน 3 ที่
+  //   1) ตารางรายชื่อบุคลากร   (#personnelTableBody, ในส่วน ฐานข้อมูล)
+  //   2) ตารางสรุปจำนวน        (#summaryTableBody + #summaryTotal)
+  //   3) กราฟสัดส่วนบุคลากร     (#personnelChart, Chart.js)
+  //
+  // เมื่อต้องอัปเดตข้อมูลบุคลากรทุกปีการศึกษา ให้แก้ไขที่ไฟล์
+  // personnel.json เพียงไฟล์เดียว ไม่ต้องแก้ไข index.html นี้เลย —
+  // ตัวเลขในตารางสรุปและกราฟจะคำนวณจากจำนวนรายชื่อจริงเสมอ จึงไม่มี
+  // ทางเพี้ยนไม่ตรงกันเหมือนก่อนหน้านี้ที่ต้องพิมพ์ตัวเลขซ้ำ 3 ที่
+  //
+  // หมายเหตุสำคัญ: การ fetch ไฟล์ .json แบบนี้ต้องเปิดผ่านเว็บเซิร์ฟเวอร์
+  // (เช่น เมื่อ deploy ขึ้นโฮสติ้งจริง หรือทดสอบด้วย
+  // `python -m http.server` / VS Code "Live Server") จะไม่ทำงานถ้า
+  // เปิดไฟล์ index.html ตรงๆ ด้วยการดับเบิลคลิก (file://) เพราะเบราว์เซอร์
+  // บล็อกการ fetch ไฟล์ในเครื่องด้วยเหตุผลด้านความปลอดภัย
+  // ================================================================
+
+  function loadPersonnelData() {
+    fetch('personnel.json')
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((data) => renderPersonnelData(data))
+      .catch((err) => {
+        console.error('ไม่สามารถโหลด personnel.json ได้:', err);
+        const tbody = document.getElementById('personnelTableBody');
+        if (tbody) {
+          tbody.innerHTML =
+            '<tr><td colspan="4" class="px-6 py-10 text-center text-red-500 text-sm">' +
+            'ไม่สามารถโหลดข้อมูลบุคลากรได้ กรุณาตรวจสอบว่าไฟล์ personnel.json ' +
+            'อยู่ในโฟลเดอร์เดียวกับหน้านี้ และเปิดหน้านี้ผ่านเว็บเซิร์ฟเวอร์ ' +
+            '(ไม่ใช่เปิดไฟล์โดยตรง)</td></tr>';
+        }
+        const summaryBody = document.getElementById('summaryTableBody');
+        if (summaryBody) {
+          summaryBody.innerHTML =
+            '<tr><td colspan="2" class="px-4 py-6 text-center text-red-500 text-sm">โหลดข้อมูลไม่สำเร็จ</td></tr>';
+        }
+      });
+  }
+
+  // ป้องกัน HTML injection เผื่อในอนาคตมีการแก้ personnel.json
+  // จากแหล่งที่ไม่น่าเชื่อถือ หรือมีอักขระ &, <, > ในชื่อ/ตำแหน่ง
+  function escapeHtml(value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderPersonnelData(data) {
+    const categories = Array.isArray(data.categories) ? data.categories : [];
+
+    // ---------- 1) ตารางรายชื่อบุคลากร ----------
+    const tbody = document.getElementById('personnelTableBody');
+    if (tbody) {
+      let rowsHtml = '';
+      categories.forEach((cat) => {
+        rowsHtml +=
+          '<tr class="category-header bg-maroon-50 text-maroon-800 font-bold">' +
+          '<td></td><td colspan="3" class="px-6 py-3">' + escapeHtml(cat.category) + '</td>' +
+          '</tr>';
+
+        (cat.staff || []).forEach((person, idx) => {
+          rowsHtml +=
+            '<tr class="data-row hover:bg-gray-50">' +
+            '<td class="px-4 py-3 text-center">' + (idx + 1) + '</td>' +
+            '<td class="px-6 py-3">' + escapeHtml(person.name) + '</td>' +
+            '<td class="px-6 py-3">' + escapeHtml(person.position) + '</td>' +
+            '<td class="px-6 py-3">' + escapeHtml(person.group) + '</td>' +
+            '</tr>';
+        });
+      });
+      tbody.innerHTML = rowsHtml || '<tr><td colspan="4" class="px-6 py-10 text-center text-gray-400 text-sm">ไม่พบข้อมูลบุคลากร</td></tr>';
+    }
+
+    // ---------- 2) ตารางสรุปจำนวน + ยอดรวม ----------
+    const summaryBody = document.getElementById('summaryTableBody');
+    const summaryTotalEl = document.getElementById('summaryTotal');
+    let total = 0;
+
+    let summaryHtml = '';
+    categories.forEach((cat) => {
+      const count = (cat.staff || []).length;
+      total += count;
+      summaryHtml +=
+        '<tr class="hover:bg-gray-50">' +
+        '<td class="px-4 py-2">' + escapeHtml(cat.shortLabel || cat.category) + '</td>' +
+        '<td class="px-4 py-2 text-center font-medium text-maroon-600">' + count + '</td>' +
+        '</tr>';
+    });
+    if (summaryBody) summaryBody.innerHTML = summaryHtml;
+    if (summaryTotalEl) summaryTotalEl.textContent = total;
+
+    // ---------- 3) กราฟ Chart.js ----------
+    const chartCtx = document.getElementById('personnelChart');
+    if (chartCtx && window.Chart) {
+      const palette = [
+        '#3a0f15', '#4f141c', '#651a24', '#7a1f2b', '#a8434f',
+        '#c96e7c', '#e2a3ac', '#c39a4e', '#a67f3a', '#4b5563'
+      ];
+      new Chart(chartCtx.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: categories.map((c) => c.shortLabel || c.category),
+          datasets: [{
+            label: 'จำนวนบุคลากร (คน)',
+            data: categories.map((c) => (c.staff || []).length),
+            backgroundColor: categories.map((_, i) => palette[i % palette.length]),
+            borderWidth: 1,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { boxWidth: 12, font: { family: "'Sarabun', sans-serif" } }
+            }
+          }
+        }
+      });
+    }
+  }
+</script>
+</body>
+</html>
